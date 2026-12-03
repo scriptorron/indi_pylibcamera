@@ -314,7 +314,6 @@ class CameraControl:
             if self.do_CameraAdjustments:
                 if self.CamProps["Model"] == 'imx477':
                     if size == (1332, 990):
-                        true_size = (1332, 990)
                         binning = (2, 2)
                     elif size == (2028, 1080):
                         true_size = (2024, 1080)
@@ -323,9 +322,9 @@ class CameraControl:
                         true_size = (2024, 1520)
                         binning = (2, 2)
                     elif size == (4056, 2160):
-                        true_size = (4056, 2160)
+                        pass
                     elif size == (4056, 3040):
-                        true_size = (4056, 3040)
+                        pass
                     else:
                         logger.warning(f'Unsupported frame size {size} for imx477!')
                 elif self.CamProps["Model"] == 'ov5647':
