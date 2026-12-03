@@ -1,3 +1,6 @@
+3.3.0
+- fixed crash with new libcamera version: PixelArraySize is gone
+
 3.2.0
 - supporting new camera raw modes in Raspberry PI OS Trixie
 - fixed driver registration in KStars/EKOS
