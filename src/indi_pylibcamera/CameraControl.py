@@ -696,7 +696,7 @@ class CameraControl:
         # The image scaling in the ISP works like a software-binning.
         # When aspect ratio of the scaled image differs from the pixel array the ISP ignores rows (columns) on
         # both sides of the pixel array to select the field of view.
-        ArraySize = self.getProp("PixelArraySize")
+        ArraySize = (self.getProp("PixelArrayActiveAreas")[2], self.getProp("PixelArrayActiveAreas")[3])
         FrameSize = self.picam2.camera_configuration()["main"]["size"]
         SoftwareBinning = ArraySize[1] / FrameSize[1] if (ArraySize[0] / ArraySize[1]) > (FrameSize[0] / FrameSize[1]) \
             else ArraySize[0] / FrameSize[0]
