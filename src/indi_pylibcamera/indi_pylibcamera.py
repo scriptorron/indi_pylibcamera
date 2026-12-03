@@ -950,9 +950,7 @@ class indi_pylibcamera(indidevice):
                 device=self.device, timestamp=self.timestamp, name="CAMERA_INFO",
                 elements=[
                     IText(name="CAMERA_MODEL", label="Model", value=self.CameraThread.getProp("Model")),
-                    IText(name="CAMERA_PIXELARRAYSIZE", label="Pixel array size", value=str(
-                        (self.CameraThread.getProp("PixelArrayActiveAreas")[2], self.CameraThread.getProp("PixelArrayActiveAreas")[3])
-                    )),
+                    IText(name="CAMERA_PIXELARRAYSIZE", label="Pixel array size", value=str(self.CameraThread.getProp("_ActiveArea"))),
                     IText(name="CAMERA_PIXELARRAYACTIVEAREA", label="Pixel array active area", value=str(self.CameraThread.getProp("PixelArrayActiveAreas"))),
                     IText(name="CAMERA_UNITCELLSIZE", label="Pixel size", value=str(self.CameraThread.getProp("UnitCellSize"))),
                 ],
@@ -983,10 +981,10 @@ class indi_pylibcamera(indidevice):
             INumberVector(
                 device=self.device, timestamp=self.timestamp, name="CCD_PROCFRAME",
                 elements=[
-                    INumber(name="WIDTH", label="Width", min=1, max=self.CameraThread.getProp("PixelArrayActiveAreas")[2],
-                            step=0, value=self.CameraThread.getProp("PixelArrayActiveAreas")[2], format="%4.0f"),
-                    INumber(name="HEIGHT", label="Height", min=1, max=self.CameraThread.getProp("PixelArrayActiveAreas")[3],
-                            step=0, value=self.CameraThread.getProp("PixelArrayActiveAreas")[3], format="%4.0f"),
+                    INumber(name="WIDTH", label="Width", min=1, max=self.CameraThread.getProp("_ActiveArea")[0],
+                            step=0, value=self.CameraThread.getProp("_ActiveArea")[0], format="%4.0f"),
+                    INumber(name="HEIGHT", label="Height", min=1, max=self.CameraThread.getProp("_ActiveArea")[1],
+                            step=0, value=self.CameraThread.getProp("_ActiveArea")[1], format="%4.0f"),
                 ],
                 label="RGB, Mono", group="Image Settings",
                 perm=IPermission.RW,
@@ -1012,8 +1010,8 @@ class indi_pylibcamera(indidevice):
         self.checkin(
             CropVector(
                 parent=self,
-                maxWidth=self.CameraThread.getProp("PixelArrayActiveAreas")[2],
-                maxHeight=self.CameraThread.getProp("PixelArrayActiveAreas")[3]
+                maxWidth=self.CameraThread.getProp("_ActiveArea")[0],
+                maxHeight=self.CameraThread.getProp("_ActiveArea")[1]
             ),
             send_defVector=True,
         )
@@ -1059,9 +1057,9 @@ class indi_pylibcamera(indidevice):
                 device=self.device, timestamp=self.timestamp, name="CCD_INFO",
                 elements=[
                     INumber(name="CCD_MAX_X", label="Max. Width", min=1, max=1000000, step=0,
-                            value=self.CameraThread.getProp("PixelArrayActiveAreas")[2], format="%.f"),
+                            value=self.CameraThread.getProp("_ActiveArea")[0], format="%.f"),
                     INumber(name="CCD_MAX_Y", label="Max. Height", min=1, max=1000000, step=0,
-                            value=self.CameraThread.getProp("PixelArrayActiveAreas")[3], format="%.f"),
+                            value=self.CameraThread.getProp("_ActiveArea")[1], format="%.f"),
                     INumber(name="CCD_PIXEL_SIZE", label="Pixel size (um)", min=0, max=1000, step=0,
                             value=max(self.CameraThread.getProp("UnitCellSize")) / 1e3, format="%.2f"),
                     INumber(name="CCD_PIXEL_SIZE_X", label="Pixel size X", min=0, max=1000, step=0,
