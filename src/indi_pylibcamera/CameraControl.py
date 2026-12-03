@@ -314,7 +314,6 @@ class CameraControl:
             if self.do_CameraAdjustments:
                 if self.CamProps["Model"] == 'imx477':
                     if size == (1332, 990):
-                        true_size = (1332, 990)
                         binning = (2, 2)
                     elif size == (2028, 1080):
                         true_size = (2024, 1080)
@@ -323,9 +322,9 @@ class CameraControl:
                         true_size = (2024, 1520)
                         binning = (2, 2)
                     elif size == (4056, 2160):
-                        true_size = (4056, 2160)
+                        pass
                     elif size == (4056, 3040):
-                        true_size = (4056, 3040)
+                        pass
                     else:
                         logger.warning(f'Unsupported frame size {size} for imx477!')
                 elif self.CamProps["Model"] == 'ov5647':
@@ -384,9 +383,13 @@ class CameraControl:
             )
         )
         # newer libcamera version return a libcamera.Rectangle here!
-        if type(self.CamProps["PixelArrayActiveAreas"][0]) is Rectangle:
-            Rect = self.CamProps["PixelArrayActiveAreas"][0]
+        if type(self.CamProps["PixelArrayActiveAreas"]) is list:
+            self.CamProps["PixelArrayActiveAreas"] = self.CamProps["PixelArrayActiveAreas"][0]
+        if type(self.CamProps["PixelArrayActiveAreas"]) is Rectangle:
+            Rect = self.CamProps["PixelArrayActiveAreas"]
             self.CamProps["PixelArrayActiveAreas"] = (Rect.x, Rect.y, Rect.width, Rect.height)
+        # derive other camera properties
+        self.CamProps["_ActiveArea"] = (self.CamProps["PixelArrayActiveAreas"][2], self.CamProps["PixelArrayActiveAreas"][3])
         # raw modes
         self.RawModes = self.getRawCameraModes()
         if self.IgnoreRawModes:
@@ -696,7 +699,7 @@ class CameraControl:
         # The image scaling in the ISP works like a software-binning.
         # When aspect ratio of the scaled image differs from the pixel array the ISP ignores rows (columns) on
         # both sides of the pixel array to select the field of view.
-        ArraySize = self.getProp("PixelArraySize")
+        ArraySize = self.getProp("_ActiveArea")
         FrameSize = self.picam2.camera_configuration()["main"]["size"]
         SoftwareBinning = ArraySize[1] / FrameSize[1] if (ArraySize[0] / ArraySize[1]) > (FrameSize[0] / FrameSize[1]) \
             else ArraySize[0] / FrameSize[0]
