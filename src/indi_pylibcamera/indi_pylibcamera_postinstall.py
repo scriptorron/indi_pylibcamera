@@ -57,7 +57,7 @@ Please run this script with root privileges (sudo).
             elif inp_cont in ["n", "no"]:
                 return
         inp_indi_path = input(
-            f'Path to INDI driver XMLs (must contain "driver.xml") (press ENTER to leave default {indi_path}): '
+            f'Path to INDI driver XMLs (must contain "drivers.xml") (press ENTER to leave default {indi_path}): '
         )
         if len(inp_indi_path) > 0:
             indi_path = inp_indi_path
